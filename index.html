@@ -1284,7 +1284,7 @@
           <button type="button" class="btn-preset" id="btnPresetBankUpdate" onclick="applyPreset('bankUpdate')" title="Select Bank update statuses">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             Bank update
-            <span class="preset-meta">5</span>
+            <span class="preset-meta">6</span>
           </button>
           <button type="button" class="btn-preset" id="btnPresetPhoneEmail" onclick="applyPreset('phoneEmailUpdate')" title="Select Phone and email address update statuses">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -1346,6 +1346,7 @@
 <label class="panel-item"><input type="checkbox" value="Provided customer with the temporary password"> <span class="dropdown-item-text">Provided customer with the temporary password</span></label>
           <label class="panel-item"><input type="checkbox" value="Removed %%POSSIBLE_DUPLICATE%% tag"> <span class="dropdown-item-text">Removed %%POSSIBLE_DUPLICATE%% tag</span></label>
 <label class="panel-item"><input type="checkbox" value="Removed Excluded tag"> <span class="dropdown-item-text">Removed Excluded tag</span></label>
+<label class="panel-item"><input type="checkbox" value="Removed Bank Verified tag"> <span class="dropdown-item-text">Removed Bank Verified tag</span></label>
 <label class="panel-item"><input type="checkbox" value="R50 Sign up bonus - Suspended"> <span class="dropdown-item-text">R50 Sign up bonus - Suspended</span></label>
 
  </div>
@@ -1358,7 +1359,6 @@
 <label class="panel-item"><input type="checkbox" value="Added FraudCheck Photo Verified tag"> <span class="dropdown-item-text">Added FraudCheck Photo Verified tag</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved POR | Bank Statement passed XDS"> <span class="dropdown-item-text">Approved POR | Bank Statement passed XDS</span></label>
           <label class="panel-item"><input type="checkbox" value="Bank Statement passed XDS"> <span class="dropdown-item-text">Bank Statement passed XDS</span></label>
-          <label class="panel-item"><input type="checkbox" value="Removed bank verified tag"> <span class="dropdown-item-text">Removed bank verified tag</span></label>
  <label class="panel-item"><input type="checkbox" value="Bank Verified"> <span class="dropdown-item-text">Bank verified - only withdrawal agents can add this tag</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved ID | Photo internally reviewed"> <span class="dropdown-item-text">Approved ID | Photo internally reviewed</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved POR | Bank Internally Verified"> <span class="dropdown-item-text">Approved POR | Bank Internally Verified</span></label>
@@ -1551,7 +1551,8 @@
       "Updated Bank Account Number from {OLD} to {NEW}",
       "Updated Bank Name from {OLD} to {NEW}",
       "Added branch code {ID1}",
-      "Bank Statement passed XDS"
+      "Bank Statement passed XDS",
+      "Removed Bank Verified tag"
     ],
     phoneUpdate: [
       "Updated phone number from {OLD} to {NEW}"
