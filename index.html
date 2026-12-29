@@ -1901,14 +1901,12 @@
 
     const checkboxes = Array.from(document.querySelectorAll('.panel-item input[type="checkbox"]'));
 
-    // Clear previous selection (checkboxes + state)
-    activeSelections = [];
-    checkboxes.forEach(cb => { cb.checked = false; });
-
-    // Check each preset checkbox in exact order (works even if hidden by search)
+    // Keep everything already selected (and any values typed in). Only add the preset's
+    // statuses that are not selected yet, in preset order, so nothing is ever duplicated.
+    // Works even if items are hidden by the search box.
     list.forEach(value => {
       const cb = checkboxes.find(c => c.value === value);
-      if (!cb) return;
+      if (!cb || cb.checked) return;
       cb.checked = true;
       handleCheckboxChange(cb, { deferRender: true });
     });
