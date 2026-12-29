@@ -1269,7 +1269,7 @@
           <button type="button" class="btn-preset" id="btnPresetReactivation" onclick="applyPreset('reactivation')" title="Select all Reactivation statuses">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             Reactivation
-            <span class="preset-meta">14</span>
+            <span class="preset-meta">15</span>
           </button>
           <button type="button" class="btn-preset" id="btnPresetFicaXds" onclick="applyPreset('ficaXds')" title="Select FICA verified via XDS statuses">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -1284,12 +1284,22 @@
           <button type="button" class="btn-preset" id="btnPresetBankUpdate" onclick="applyPreset('bankUpdate')" title="Select Bank update statuses">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             Bank update
-            <span class="preset-meta">4</span>
+            <span class="preset-meta">5</span>
           </button>
           <button type="button" class="btn-preset" id="btnPresetPhoneEmail" onclick="applyPreset('phoneEmailUpdate')" title="Select Phone and email address update statuses">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             Phone and email address update
             <span class="preset-meta">2</span>
+          </button>
+          <button type="button" class="btn-preset" id="btnPresetPhone" onclick="applyPreset('phoneUpdate')" title="Select Phone number update status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Phone number update
+            <span class="preset-meta">1</span>
+          </button>
+          <button type="button" class="btn-preset" id="btnPresetEmail" onclick="applyPreset('emailUpdate')" title="Select Email address update status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Email address update
+            <span class="preset-meta">1</span>
           </button>
         </div>
       </div>
@@ -1345,7 +1355,9 @@
           <label class="panel-item"><input type="checkbox" value="Approved ID"> <span class="dropdown-item-text">Approved ID</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved POR"> <span class="dropdown-item-text">Approved POR</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved ID | FraudCheck Photo Verified"> <span class="dropdown-item-text">Approved ID | FraudCheck Photo Verified</span></label>
+<label class="panel-item"><input type="checkbox" value="Added FraudCheck Photo Verified tag"> <span class="dropdown-item-text">Added FraudCheck Photo Verified tag</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved POR | Bank Statement passed XDS"> <span class="dropdown-item-text">Approved POR | Bank Statement passed XDS</span></label>
+          <label class="panel-item"><input type="checkbox" value="Bank Statement passed XDS"> <span class="dropdown-item-text">Bank Statement passed XDS</span></label>
  <label class="panel-item"><input type="checkbox" value="Bank Verified"> <span class="dropdown-item-text">Bank verified - only withdrawal agents can add this tag</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved ID | Photo internally reviewed"> <span class="dropdown-item-text">Approved ID | Photo internally reviewed</span></label>
           <label class="panel-item"><input type="checkbox" value="Approved POR | Bank Internally Verified"> <span class="dropdown-item-text">Approved POR | Bank Internally Verified</span></label>
@@ -1522,6 +1534,7 @@
       "Updated Display Name from {OLD} to {NEW}",
       "Updated phone number from {OLD} to {NEW}",
       "Updated email address from {OLD} to {NEW}",
+      "Updated Address from {OLD} to {NEW}",
       "Updated Bank Account Holder Name from {OLD} to {NEW}",
       "Updated Bank Account Number from {OLD} to {NEW}",
       "Updated Bank Name from {OLD} to {NEW}",
@@ -1536,7 +1549,14 @@
       "Updated Bank Account Holder Name from {OLD} to {NEW}",
       "Updated Bank Account Number from {OLD} to {NEW}",
       "Updated Bank Name from {OLD} to {NEW}",
-      "Added branch code {ID1}"
+      "Added branch code {ID1}",
+      "Bank Statement passed XDS"
+    ],
+    phoneUpdate: [
+      "Updated phone number from {OLD} to {NEW}"
+    ],
+    emailUpdate: [
+      "Updated email address from {OLD} to {NEW}"
     ],
     phoneEmailUpdate: [
       "Updated phone number from {OLD} to {NEW}",
@@ -2357,6 +2377,9 @@ const BRANCH_CODE_OPTIONS = [
 
     // Reset also clears the Conversation ID (saveAndRefresh below stores the empty value)
     document.getElementById('ticketId').value = '';
+
+    // ...and the Select Statuses search box (without stealing focus); the list un-filters via updateStatuses()
+    document.getElementById('searchPanel').value = '';
     
     renderDynamicInputs();
     updateStatuses();
